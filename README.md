@@ -1,187 +1,161 @@
-# shopping_ai_agent
-
-<h1 align="center">ShoppingGPT🌼</h1>
+# ShoppingGPT
 
 <p align="center">
-  <img src="public/shoppinggpt_logo.png" alt="ShoppingGPT Logo" width="200" height="auto">
+  <img src="public/shoppinggpt_logo.png" alt="ShoppingGPT logo" width="180">
 </p>
- 
-ShoppingGPT is an AI-powered intelligent shopping assistant that combines advanced natural language processing techniques to deliver a smart and seamless shopping experience. Built with a focus on performance, scalability, and user experience, ShoppingGPT integrates cutting-edge technologies to revolutionize e-commerce interactions.
 
-## Features ✨
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=22&pause=1000&color=6C63FF&center=true&vCenter=true&width=600&lines=Your+AI+shopping+assistant;Find+products+with+natural+language;Ask+questions+about+store+policies" alt="Animated introduction">
+</p>
 
-- 🧠 **Large Language Models (LLMs)**: Leverages the power of Google's Gemini model for natural, context-aware conversations.
-- 📚 **RAG (Retrieval-Augmented Generation)**: Enhances responses with relevant product information from SQLite database, ensuring accurate and up-to-date product details.
-- 🛣️ **Semantic Router**: Intelligently routes queries to the appropriate handling mechanism using advanced embedding techniques.
-- 🔍 **Advanced Product Search**: Utilizes case-insensitive and partial matching capabilities, powered by efficient SQLite queries and indexing.
-- 💬 **Intelligent Chatbot Interface**: User-friendly chat interface designed for intuitive product queries and personalized recommendations.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.12-blue?logo=python" alt="Python 3.12">
+  <img src="https://img.shields.io/badge/Flask-3.0-black?logo=flask" alt="Flask">
+  <img src="https://img.shields.io/badge/AI-Google%20Gemini-4285F4?logo=google" alt="Google Gemini">
+  <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT License">
+</p>
 
+ShoppingGPT is a web-based shopping assistant for a fashion store. Ask questions in everyday language to find products, learn about store policies, or have a casual conversation.
 
-## System Architecture
+## What it can do
 
-ShoppingGPT employs a modular, scalable architecture:
+- **Search products:** Ask about product names, prices, colors, sizes, materials, brands, or stock.
+- **Answer policy questions:** Look up relevant information from the store's policy documents.
+- **Chat naturally:** Route general conversation separately from shopping questions.
+- **Use the included data:** Product information is stored in SQLite, and policy information is indexed for search.
 
-1. **User Interface (Flask Web App)**
-   - Handles user input and displays responses
+## Screenshots
 
-2. **Semantic Router**
-   - Utilizes GoogleGenerativeAIEmbeddings
-   - Classifies and routes user queries to appropriate handlers
+<p align="center">
+  <img src="public/interface.png" alt="ShoppingGPT chat interface" width="720">
+</p>
 
-3. **Query Handlers**
-   a. **Chitchat Chain**
-      - Manages general conversation
-      - Leverages LLM (Gemini-1.5-flash) and ConversationBufferMemory
-   
-   b. **Shopping Agent**
-      - Processes product-related queries
-      - Employs various tools:
-        - Product Search Tool (SQLite-based)
-        - Policy Search Tool (FAISS-based)
+<p align="center">
+  <img src="public/product_search.png" alt="ShoppingGPT product search example" width="720">
+</p>
 
-4. **Data Storage**
-   - SQLite database for product information
-   - FAISS vector store for policy information
+<p align="center">
+  <img src="public/chitchat_example.png" alt="ShoppingGPT conversation example" width="720">
+</p>
 
-5. **External Services**
-   - Google Generative AI API for LLM and embeddings
+## How it works
 
-This architecture enables efficient query routing, context-aware responses, and seamless integration of product and policy information into the conversation flow.
+1. The Flask web app receives your message.
+2. A local semantic router decides whether the message is shopping-related or general conversation.
+3. The shopping assistant can use product search and policy search tools.
+4. Google Gemini generates a response using the relevant information.
 
+### Main technologies
 
-### Key Components
+| Component | Technology |
+| --- | --- |
+| Web application | Flask |
+| Language model | Google Gemini through LangChain |
+| Product data | SQLite |
+| Policy search | FAISS |
+| Message routing | Semantic Router with TF-IDF |
 
-- **RAG System**: Combines FAISS vector store for policy information and SQLite for product data, ensuring fast and relevant information retrieval.
-- **LLM Integration**: Utilizes `ChatGoogleGenerativeAI` with the Gemini-1.5-flash model to generate human-like responses.
-- **Product Search**: Implements a robust `ProductDataLoader` class for efficient SQLite query execution and result formatting.
-- **Policy Search**: Uses FAISS for fast similarity search on company policies and guidelines.
+## Requirements
 
-## Advanced Routing and Classification 🧭
+- Python 3.12
+- A Google AI API key for chat and search features
+- Internet access when installing packages and when using Google's API
 
-ShoppingGPT utilizes advanced routing and classification techniques to enhance its performance:
+## Setup on Windows
 
-1. **Semantic Router**: We implement the [Semantic Router](https://github.com/aurelio-labs/semantic-router) library for efficient query routing. This allows for superfast decision-making and intelligent processing of multi-modal data.
+Open PowerShell in the project folder and run:
 
-2. **Cosine Similarity**: The system employs cosine similarity algorithm to measure the semantic similarity between user queries and predefined routes, ensuring accurate classification and routing.
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-app.txt
+```
 
-3. **Custom Hugging Face Model**: We use a fine-tuned Hugging Face model specifically trained for classifying text as either chitchat or product-related. This model enhances the accuracy of query classification.
+If PowerShell prevents environment activation, you can run the app with the virtual environment's Python directly:
 
-## Model 🧠
+```powershell
+.\.venv\Scripts\python.exe app.py
+```
 
-The text classification model used in this project is available on Hugging Face:
+## Add your API key
 
-[hang1704/opendaisy](https://huggingface.co/hang1704/opendaisy)
+1. Copy `.env.example` to a new file named `.env` in the project folder.
+2. Open `.env` and add your Google AI API key:
 
-This model is used for classifying user queries and enhancing the overall performance of ShoppingGPT. Feel free to explore and use it in your own projects!
-
-
-## Data Structure 🗂️
-
-Product data is stored in SQLite and includes the following fields:
-
-- `product_code`: Unique identifier (TEXT)
-- `product_name`: Name of the product (TEXT)
-- `material`: Material composition (TEXT)
-- `size`: Available sizes (TEXT)
-- `color`: Available colors (TEXT)
-- `brand`: Manufacturer or seller (TEXT)
-- `gender`: Target gender (TEXT)
-- `stock_quantity`: Quantity in stock (INTEGER)
-- `price`: Product price (REAL)
-
-## Installation 🛠️
-
-To set up ShoppingGPT:
-
-1. Install Python 3.12 and create a virtual environment from the project directory:
-    ```powershell
-    py -3.12 -m venv .venv
-    .\.venv\Scripts\Activate.ps1
-    ```
-
-2. Install the web app dependencies:
-    ```powershell
-    python -m pip install -r requirements-app.txt
-    ```
-
-3. Copy `.env.example` to `.env` and set `GOOGLE_API_KEY` to a Google AI API key. Chat and search require this key; the web interface can start without it.
-
-The SQLite database and policy vector index are included in `data/`; no database initialization script is needed. `requirements.txt` includes additional dependencies for the repository's other experiments; use `requirements-app.txt` for this Flask app.
-
-## Usage 🖥️
-
-To start ShoppingGPT:
-
-1. **Run the Flask application** from the project directory:
-   ```powershell
-   python app.py
+   ```env
+   GOOGLE_API_KEY=your_google_ai_api_key
    ```
 
-2. **Access the chatbot**:
-   Open your web browser and navigate to `http://127.0.0.1:5000`.
+Get a key from [Google AI Studio](https://aistudio.google.com/apikey). Keep your real key private. Do not commit `.env` or paste your key into source code.
 
-3. **Interact with ShoppingGPT**:
-   - Ask about products: "What red shirts do you have in stock?"
-   - Inquire about policies: "What's your return policy?"
-   - General chat: "How's the weather today?"
+The web page can open without a key, but sending a chat message requires one.
 
-## Project Showcase 📸
+## Run the application
 
-![ShoppingGPT Interface](public/interface.png)
-*Our user-friendly chat interface*
+From the project folder, start the Flask server:
 
+```powershell
+python app.py
+```
 
-![Product Search Demo](public/product_search.png)
-*Example of product search results*
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000) in your browser.
 
+To try the chat endpoint directly, open:
 
-![Chitchat Example](public/chitchat_example.png)
-*Friendly conversation with our AI assistant*
+```text
+http://127.0.0.1:5000/get?msg=Do%20you%20have%20any%20red%20shirts
+```
 
+The endpoint returns a JSON response with the assistant's reply and the selected route. Chat responses require a valid API key.
 
-These images showcase the key aspects of our ShoppingGPT project. From the intuitive chat interface to the powerful product search and easy access to policy information, our AI assistant is designed to enhance your shopping experience! 🛍️🤖
+## Project structure
 
-## Customization 🛠️
+```text
+ShoppingGPT/
+├── app.py                       # Flask web application
+├── requirements-app.txt         # Dependencies needed by the web app
+├── requirements.txt             # Broader project dependencies
+├── data/
+│   ├── products.db              # SQLite product database
+│   ├── policy.txt               # Store policy content
+│   └── datastore/               # FAISS policy search index
+├── public/                      # Logo and screenshots
+├── shoppinggpt/
+│   ├── agent.py                 # Shopping assistant
+│   ├── chain.py                 # General conversation chain
+│   ├── config.py                # Project paths and API configuration
+│   ├── router/                  # Message routing
+│   └── tool/                    # Product and policy search tools
+├── static/                      # CSS
+├── templates/                   # HTML templates
+└── test/                        # Project tests and examples
+```
 
-To customize ShoppingGPT for your specific needs:
+## Product data
 
-1. **Update product database**: Modify `data/products.db` with your inventory.
-2. **Adjust policies**: Edit `data/policy.txt` with your company's guidelines.
-3. **Fine-tune responses**: Modify prompt templates in `shoppinggpt/tool/product_search.py` and `shoppinggpt/tool/policy_search.py`.
+The SQLite database stores product information such as:
 
-## Troubleshooting 🔍
+- Product code and name
+- Material, size, color, brand, and target gender
+- Stock quantity and price
 
-If you encounter any issues:
+The supplied database and policy search index are included in `data/`. The application uses paths relative to the project folder, so it does not depend on a particular drive or username.
 
-1. Ensure all environment variables are correctly set.
-2. Check the console for any error messages.
-3. Verify that the database and policy files are in the correct locations.
-4. Make sure all required dependencies are installed correctly.
-5. Confirm that you're using a compatible Python version (3.7+).
+## Troubleshooting
 
-For more detailed information, please refer to the documentation or open an issue on the GitHub repository.
+- **`GOOGLE_API_KEY` is missing:** Create `.env` from `.env.example` and add your key.
+- **Python version problems:** Confirm Python 3.12 is installed with `py -0p`.
+- **Package installation problems:** Activate `.venv` and run `python -m pip install -r requirements-app.txt` again.
+- **Port 5000 is already in use:** Stop the other local app using that port, then restart ShoppingGPT.
+- **API errors:** Check your internet connection, API key, and Google AI account access.
 
-## Contributing 🤝
+## Privacy and security
 
-We welcome contributions to ShoppingGPT! Here's how you can help:
+- Keep API keys in your local `.env` file.
+- `.env` and virtual environments are excluded by `.gitignore`.
+- Do not commit real credentials, access tokens, or private customer information.
+- The Flask development server is intended for local development, not production hosting.
 
-1. Fork the repository
-2. Create a new branch (`git checkout -b feature/AmazingFeature`)
-3. Make your changes
-4. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-5. Push to the branch (`git push origin feature/AmazingFeature`)
-6. Open a Pull Request
+## License
 
-Please make sure to update tests as appropriate and adhere to the project's coding standards.
-
-
-## License 📄
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Acknowledgments 👏
-
-- Thanks to all contributors who have helped shape ShoppingGPT
-- Special thanks to the open-source community for providing amazing tools and libraries
-
-Happy shopping with ShoppingGPT! 🛍️🤖
+This project is released under the MIT License. See [LICENSE](LICENSE) for details.
